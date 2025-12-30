@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AKSoft - Современные IT решения для вашего бизнеса">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <title>AKSoft - IT Решения</title>
+    
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+        }
+        
+        body {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <div class="flex gap-2 bg-white rounded-lg shadow-lg p-2">
+            <button onclick="changeLanguage('ru')" class="lang-btn px-3 py-1 rounded hover:bg-blue-100 transition" data-lang="ru">RU</button>
+            <button onclick="changeLanguage('kk')" class="lang-btn px-3 py-1 rounded hover:bg-blue-100 transition" data-lang="kk">KZ</button>
+            <button onclick="changeLanguage('en')" class="lang-btn px-3 py-1 rounded hover:bg-blue-100 transition" data-lang="en">EN</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-blue-900" data-translate="logo">AKSoft</div>
+                <div class="hidden md:flex gap-6">
+                    <a href="#hero" class="nav-link hover:text-blue-600 transition" data-translate="nav-home">Главная</a>
+                    <a href="#services" class="nav-link hover:text-blue-600 transition" data-translate="nav-services">Услуги</a>
+                    <a href="#about" class="nav-link hover:text-blue-600 transition" data-translate="nav-about">О нас</a>
+                    <a href="#contact" class="nav-link hover:text-blue-600 transition" data-translate="nav-contact">Контакты</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="flex flex-col p-4 gap-4">
+                <a href="#hero" class="nav-link" data-translate="nav-home">Главная</a>
+                <a href="#services" class="nav-link" data-translate="nav-services">Услуги</a>
+                <a href="#about" class="nav-link" data-translate="nav-about">О нас</a>
+                <a href="#contact" class="nav-link" data-translate="nav-contact">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="gradient-bg text-white min-h-screen flex items-center justify-center pt-20">
+        <div class="container mx-auto px-4 text-center fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6" data-translate="hero-title">
+                Современные IT Решения
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-blue-100" data-translate="hero-subtitle">
+                Развиваем ваш бизнес с помощью передовых технологий
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="bg-white text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition transform hover:scale-105" data-translate="hero-cta">
+                    Связаться с нами
+                </a>
+                <a href="#services" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition" data-translate="hero-learn">
+                    Узнать больше
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4 text-blue-900" data-translate="services-title">
+                Наши Услуги
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto" data-translate="services-subtitle">
+                Мы предлагаем полный спектр IT-услуг для вашего бизнеса
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 border-t-4 border-blue-600">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900" data-translate="service-1-title">Веб-разработка</h3>
+                    <p class="text-gray-600" data-translate="service-1-desc">
+                        Создание современных веб-приложений и сайтов с использованием передовых технологий
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 border-t-4 border-blue-600">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900" data-translate="service-2-title">Мобильные приложения</h3>
+                    <p class="text-gray-600" data-translate="service-2-desc">
+                        Разработка нативных и кроссплатформенных мобильных приложений для iOS и Android
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 border-t-4 border-blue-600">
+                    <div class="text-4xl mb-4">☁️</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900" data-translate="service-3-title">Облачные решения</h3>
+                    <p class="text-gray-600" data-translate="service-3-desc">
+                        Миграция в облако и настройка облачной инфраструктуры для вашего бизнеса
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 border-t-4 border-blue-600">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900" data-translate="service-4-title">Кибербезопасность</h3>
+                    <p class="text-gray-600" data-translate="service-4-desc">
+                        Защита ваших данных и систем от киберугроз и обеспечение информационной безопасности
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 border-t-4 border-blue-600">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900" data-translate="service-5-title">Автоматизация</h3>
+                    <p class="text-gray-600" data-translate="service-5-desc">
+                        Автоматизация бизнес-процессов для повышения эффективности и снижения затрат
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 border-t-4 border-blue-600">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-900" data-translate="service-6-title">Аналитика и BI</h3>
+                    <p class="text-gray-600" data-translate="service-6-desc">
+                        Внедрение систем бизнес-аналитики для принятия обоснованных решений
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6 text-blue-900" data-translate="about-title">
+                        О Компании
+                    </h2>
+                    <p class="text-gray-700 mb-4 text-lg" data-translate="about-text-1">
+                        AKSoft — это команда опытных IT-специалистов, которая помогает бизнесу расти и развиваться с помощью современных технологий.
+                    </p>
+                    <p class="text-gray-700 mb-4 text-lg" data-translate="about-text-2">
+                        Мы специализируемся на разработке программного обеспечения, создании веб-приложений, мобильных решений и облачных сервисов.
+                    </p>
+                    <p class="text-gray-700 text-lg" data-translate="about-text-3">
+                        Наша цель — предоставить клиентам качественные IT-решения, которые помогут им достичь успеха в цифровом мире.
+                    </p>
+                </div>
+                <div class="bg-blue-900 rounded-lg p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6" data-translate="about-stats-title">Наши достижения</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="text-3xl font-bold" data-translate="about-stat-1-value">100+</div>
+                            <div class="text-blue-200" data-translate="about-stat-1-label">Успешных проектов</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold" data-translate="about-stat-2-value">50+</div>
+                            <div class="text-blue-200" data-translate="about-stat-2-label">Довольных клиентов</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold" data-translate="about-stat-3-value">10+</div>
+                            <div class="text-blue-200" data-translate="about-stat-3-label">Лет опыта</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4" data-translate="contact-title">
+                Свяжитесь с нами
+            </h2>
+            <p class="text-center text-blue-100 mb-12 max-w-2xl mx-auto" data-translate="contact-subtitle">
+                Готовы начать проект? Давайте обсудим, как мы можем помочь вашему бизнесу
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-8">
+                    <h3 class="text-2xl font-bold mb-6" data-translate="contact-info-title">Контактная информация</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="text-2xl">📧</div>
+                            <div>
+                                <div class="font-semibold" data-translate="contact-email-label">Email</div>
+                                <div class="text-blue-200">info@aksoft.kz</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="text-2xl">📞</div>
+                            <div>
+                                <div class="font-semibold" data-translate="contact-phone-label">Телефон</div>
+                                <div class="text-blue-200">+7 (XXX) XXX-XX-XX</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="text-2xl">📍</div>
+                            <div>
+                                <div class="font-semibold" data-translate="contact-address-label">Адрес</div>
+                                <div class="text-blue-200" data-translate="contact-address">Казахстан, Алматы</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="bg-white/10 backdrop-blur-sm rounded-lg p-8" id="contact-form">
+                    <div class="mb-4">
+                        <label class="block mb-2 font-semibold" data-translate="form-name">Имя</label>
+                        <input type="text" required class="w-full px-4 py-2 rounded text-gray-900" placeholder="Ваше имя">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block mb-2 font-semibold" data-translate="form-email">Email</label>
+                        <input type="email" required class="w-full px-4 py-2 rounded text-gray-900" placeholder="your@email.com">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block mb-2 font-semibold" data-translate="form-message">Сообщение</label>
+                        <textarea required rows="4" class="w-full px-4 py-2 rounded text-gray-900" placeholder="Ваше сообщение"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition" data-translate="form-submit">
+                        Отправить
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2" data-translate="footer-text">© 2024 AKSoft. Все права защищены.</p>
+            <p class="text-gray-400 text-sm" data-translate="footer-tagline">Современные IT-решения для вашего бизнеса</p>
+        </div>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            ru: {
+                'logo': 'AKSoft',
+                'nav-home': 'Главная',
+                'nav-services': 'Услуги',
+                'nav-about': 'О нас',
+                'nav-contact': 'Контакты',
+                'hero-title': 'Современные IT Решения',
+                'hero-subtitle': 'Развиваем ваш бизнес с помощью передовых технологий',
+                'hero-cta': 'Связаться с нами',
+                'hero-learn': 'Узнать больше',
+                'services-title': 'Наши Услуги',
+                'services-subtitle': 'Мы предлагаем полный спектр IT-услуг для вашего бизнеса',
+                'service-1-title': 'Веб-разработка',
+                'service-1-desc': 'Создание современных веб-приложений и сайтов с использованием передовых технологий',
+                'service-2-title': 'Мобильные приложения',
+                'service-2-desc': 'Разработка нативных и кроссплатформенных мобильных приложений для iOS и Android',
+                'service-3-title': 'Облачные решения',
+                'service-3-desc': 'Миграция в облако и настройка облачной инфраструктуры для вашего бизнеса',
+                'service-4-title': 'Кибербезопасность',
+                'service-4-desc': 'Защита ваших данных и систем от киберугроз и обеспечение информационной безопасности',
+                'service-5-title': 'Автоматизация',
+                'service-5-desc': 'Автоматизация бизнес-процессов для повышения эффективности и снижения затрат',
+                'service-6-title': 'Аналитика и BI',
+                'service-6-desc': 'Внедрение систем бизнес-аналитики для принятия обоснованных решений',
+                'about-title': 'О Компании',
+                'about-text-1': 'AKSoft — это команда опытных IT-специалистов, которая помогает бизнесу расти и развиваться с помощью современных технологий.',
+                'about-text-2': 'Мы специализируемся на разработке программного обеспечения, создании веб-приложений, мобильных решений и облачных сервисов.',
+                'about-text-3': 'Наша цель — предоставить клиентам качественные IT-решения, которые помогут им достичь успеха в цифровом мире.',
+                'about-stats-title': 'Наши достижения',
+                'about-stat-1-value': '100+',
+                'about-stat-1-label': 'Успешных проектов',
+                'about-stat-2-value': '50+',
+                'about-stat-2-label': 'Довольных клиентов',
+                'about-stat-3-value': '10+',
+                'about-stat-3-label': 'Лет опыта',
+                'contact-title': 'Свяжитесь с нами',
+                'contact-subtitle': 'Готовы начать проект? Давайте обсудим, как мы можем помочь вашему бизнесу',
+                'contact-info-title': 'Контактная информация',
+                'contact-email-label': 'Email',
+                'contact-phone-label': 'Телефон',
+                'contact-address-label': 'Адрес',
+                'contact-address': 'Казахстан, Алматы',
+                'form-name': 'Имя',
+                'form-email': 'Email',
+                'form-message': 'Сообщение',
+                'form-submit': 'Отправить',
+                'footer-text': '© 2024 AKSoft. Все права защищены.',
+                'footer-tagline': 'Современные IT-решения для вашего бизнеса'
+            },
+            kk: {
+                'logo': 'AKSoft',
+                'nav-home': 'Басты',
+                'nav-services': 'Қызметтер',
+                'nav-about': 'Біз туралы',
+                'nav-contact': 'Байланыс',
+                'hero-title': 'Заманауи IT Шешімдер',
+                'hero-subtitle': 'Біздің бизнесіңізді озық технологиялар арқылы дамытамыз',
+                'hero-cta': 'Бізбен байланысыңыз',
+                'hero-learn': 'Көбірек білу',
+                'services-title': 'Біздің Қызметтер',
+                'services-subtitle': 'Біз бизнесіңізге IT-қызметтердің толық спектрін ұсынамыз',
+                'service-1-title': 'Веб-дамыту',
+                'service-1-desc': 'Озық технологияларды пайдалана отырып, заманауи веб-қосымшалар мен веб-сайттарды жасау',
+                'service-2-title': 'Мобильді қосымшалар',
+                'service-2-desc': 'iOS және Android үшін нативті және кроссплатформалық мобильді қосымшаларды дамыту',
+                'service-3-title': 'Бұлттық шешімдер',
+                'service-3-desc': 'Бизнесіңіз үшін бұлтқа миграция және бұлттық инфрақұрылымды баптау',
+                'service-4-title': 'Киберқауіпсіздік',
+                'service-4-desc': 'Деректеріңізді және жүйелеріңізді киберқауіптерден қорғау және ақпараттық қауіпсіздікті қамтамасыз ету',
+                'service-5-title': 'Автоматтандыру',
+                'service-5-desc': 'Тиімділікті арттыру және шығындарды азайту үшін бизнес-процестерді автоматтандыру',
+                'service-6-title': 'Аналитика және BI',
+                'service-6-desc': 'Негізделген шешімдер қабылдау үшін бизнес-аналитика жүйелерін енгізу',
+                'about-title': 'Компания туралы',
+                'about-text-1': 'AKSoft — бұл бизнесті заманауи технологиялар арқылы өсіруге және дамытуға көмектесетін тәжірибелі IT-мамандар командасы.',
+                'about-text-2': 'Біз бағдарламалық жасақтаманы дамытуға, веб-қосымшаларды, мобильді шешімдерді және бұлттық сервистерді жасауға маманданғанбыз.',
+                'about-text-3': 'Біздің мақсатымыз — клиенттерге сандық әлемде табысқа жетуге көмектесетін сапалы IT-шешімдерді ұсыну.',
+                'about-stats-title': 'Біздің жетістіктер',
+                'about-stat-1-value': '100+',
+                'about-stat-1-label': 'Табысты жобалар',
+                'about-stat-2-value': '50+',
+                'about-stat-2-label': 'Қанағаттанған клиенттер',
+                'about-stat-3-value': '10+',
+                'about-stat-3-label': 'Жыл тәжірибе',
+                'contact-title': 'Бізбен байланысыңыз',
+                'contact-subtitle': 'Жобаны бастауға дайынсыз ба? Бизнесіңізге қалай көмектесе алатынымызды талқылайық',
+                'contact-info-title': 'Байланыс ақпараты',
+                'contact-email-label': 'Email',
+                'contact-phone-label': 'Телефон',
+                'contact-address-label': 'Мекенжай',
+                'contact-address': 'Қазақстан, Алматы',
+                'form-name': 'Аты',
+                'form-email': 'Email',
+                'form-message': 'Хабарлама',
+                'form-submit': 'Жіберу',
+                'footer-text': '© 2024 AKSoft. Барлық құқықтар қорғалған.',
+                'footer-tagline': 'Бизнесіңізге заманауи IT-шешімдер'
+            },
+            en: {
+                'logo': 'AKSoft',
+                'nav-home': 'Home',
+                'nav-services': 'Services',
+                'nav-about': 'About',
+                'nav-contact': 'Contact',
+                'hero-title': 'Modern IT Solutions',
+                'hero-subtitle': 'Growing your business with cutting-edge technologies',
+                'hero-cta': 'Contact Us',
+                'hero-learn': 'Learn More',
+                'services-title': 'Our Services',
+                'services-subtitle': 'We offer a full range of IT services for your business',
+                'service-1-title': 'Web Development',
+                'service-1-desc': 'Creating modern web applications and websites using advanced technologies',
+                'service-2-title': 'Mobile Applications',
+                'service-2-desc': 'Development of native and cross-platform mobile applications for iOS and Android',
+                'service-3-title': 'Cloud Solutions',
+                'service-3-desc': 'Cloud migration and cloud infrastructure setup for your business',
+                'service-4-title': 'Cybersecurity',
+                'service-4-desc': 'Protecting your data and systems from cyber threats and ensuring information security',
+                'service-5-title': 'Automation',
+                'service-5-desc': 'Business process automation to increase efficiency and reduce costs',
+                'service-6-title': 'Analytics & BI',
+                'service-6-desc': 'Implementation of business intelligence systems for informed decision-making',
+                'about-title': 'About Company',
+                'about-text-1': 'AKSoft is a team of experienced IT specialists who help businesses grow and develop with modern technologies.',
+                'about-text-2': 'We specialize in software development, web applications, mobile solutions, and cloud services.',
+                'about-text-3': 'Our goal is to provide clients with quality IT solutions that will help them succeed in the digital world.',
+                'about-stats-title': 'Our Achievements',
+                'about-stat-1-value': '100+',
+                'about-stat-1-label': 'Successful Projects',
+                'about-stat-2-value': '50+',
+                'about-stat-2-label': 'Satisfied Clients',
+                'about-stat-3-value': '10+',
+                'about-stat-3-label': 'Years of Experience',
+                'contact-title': 'Contact Us',
+                'contact-subtitle': 'Ready to start a project? Let\'s discuss how we can help your business',
+                'contact-info-title': 'Contact Information',
+                'contact-email-label': 'Email',
+                'contact-phone-label': 'Phone',
+                'contact-address-label': 'Address',
+                'contact-address': 'Kazakhstan, Almaty',
+                'form-name': 'Name',
+                'form-email': 'Email',
+                'form-message': 'Message',
+                'form-submit': 'Send',
+                'footer-text': '© 2024 AKSoft. All rights reserved.',
+                'footer-tagline': 'Modern IT solutions for your business'
+            }
+        };
+
+        // Language management
+        let currentLang = localStorage.getItem('language') || 'ru';
+        
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+            document.documentElement.lang = lang;
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('hover:bg-blue-100');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('hover:bg-blue-100');
+                }
+            });
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+        }
+        
+        // Initialize language
+        changeLanguage(currentLang);
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+        
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(currentLang === 'ru' ? 'Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.' :
+                  currentLang === 'kk' ? 'Хабарламаңызға рахмет! Біз сізбен жақын арада байланысамыз.' :
+                  'Thank you for your message! We will contact you soon.');
+            e.target.reset();
+        });
+        
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
